@@ -1,40 +1,25 @@
-# Hyderabad Crop Science — React Website
+# Hyderabad Crop Science Pvt. Ltd. - Website
 
-Premium corporate website starter built with React, Vite, React Router, Framer Motion and Lucide icons.
+React + Vite + Tailwind CSS + React Router + Framer Motion + GSAP (ScrollTrigger) + Lucide icons.
 
-## Run locally
-
-1. Install Node.js (LTS).
-2. Open this project folder in VS Code.
-3. Run:
-
+## Run
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # production build in /dist
+npm run preview  # preview the build
 ```
 
-4. Open the local URL printed by Vite (normally http://localhost:5173).
+## Pages
+Home `/`, About `/about`, Products `/products` (filters + search, URL based), Product detail `/products/:slug`, Gallery `/gallery` (filters + lightbox), Contact `/contact`.
 
-## Production build
+## Where to edit content
+- `src/data/company.js` - address, phone, email, hours, Google Maps embed URL, social links. Empty fields show "To be updated"; nothing is invented.
+- `src/data/products.js` - all products. Current entries are DEMO data. Replace with label-approved information (composition, crops, usage, registration).
+- `src/data/gallery.js`, `src/data/images.js` - gallery and image URLs (Unsplash). Swap for the company's own photos in `src/assets` when available.
+- `src/pages/About.jsx` - timeline, certifications are placeholders. Add only verified facts.
 
-```bash
-npm run build
-npm run preview
-```
-
-## Project notes
-
-- The homepage is implemented with responsive sections and subtle scroll reveals.
-- Inner-page routes are scaffolded for About, Products, Research, Manufacturing, Quality, Sustainability, Media and Contact.
-- The hero uses the generated local image at `public/images/hero-field.png`.
-- Supporting editorial images currently use remote Unsplash image URLs; replace these with approved company photography or licensed assets before production.
-- The current logo component is a temporary vector approximation of the existing red H / green swoosh brand mark. Replace it with the official transparent logo file to preserve exact brand artwork.
-- Product category copy is based on the current public website. Product-specific claims, usage directions, registrations, manufacturing capacity, facility details and certificate validity must be confirmed by the company before publishing.
-- The contact details are reproduced from the public website and should be reconfirmed before launch.
-
-## Next implementation steps
-
-1. Supply the original transparent logo file.
-2. Provide current product pack shots and approved product names/details.
-3. Confirm page copy, company facility information and certification documents.
-4. Add the final approved video, image assets, enquiry form backend and analytics.
+## Notes
+- Contact form is a frontend-only demo (validation + success state). It does not send data. Connect an API or email service to receive enquiries.
+- Lightbox: Esc closes, left/right arrows navigate.
+- Animations respect `prefers-reduced-motion`.
